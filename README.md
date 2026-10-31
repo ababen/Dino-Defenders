@@ -24,8 +24,8 @@ Open <http://localhost:4173/> in a modern browser. Stop the server with Ctrl+C.
 
 Choose Dinosaurs or Unicorns in the Theme selector. Switching themes preserves the current adventure and reward allowance.
 
-- Multiplication gets harder every two waves: Starter, Explorer, Challenger, then Master. Available focus tables change with the stage.
-- Eight increasingly difficult waves of dinosaur intruders, with an egg nest to protect.
+- Multiplication gets harder every two waves: Starter, Explorer, Challenger, then Master. Available focus tables change with the stage. Division restarts with simple whole-number answers and progresses to harder facts.
+- Sixteen waves: eight multiplication waves followed by eight division waves, with chapter bosses in waves 8 and 16.
 - Leaf launcher, frost raptor, and boulder rex defenders, each with upgrades.
 - Correct answers earn 30 gems. Bonus earning is limited to two questions per wave, plus one start-question reward per wave. Wrong answers never cost eggs or gems.
 - Questions pause the adventure so children can think without a timer.
@@ -58,3 +58,11 @@ The checks cover generated questions, purchase safeguards, wave completion, vict
 Editing this repository does not automatically publish changes to the hosted game.
 
 Later waves add fast runners, armored enemies, and a final-wave boss. Enemy count, health, speed, and spawn frequency increase each wave. Bonus answers and start-question rewards are tracked separately, so reopening a solved question cannot farm rewards.
+
+## Division chapter and movement
+
+After multiplication wave 8, defenders evolve into armored dinosaurs or winged unicorn guardians with stronger attacks and new artwork. Towers and gems carry over. A one-time checkpoint awards 100 gems and restores up to three lives (maximum ten). Elite defenders unlock levels 4 and 5, with upgrades costing 60 gems. Win after division wave 8 (overall wave 16).
+
+Division questions use exact whole-number answers. The Division Detective explains inverse multiplication and splitting the dividend into divisible parts. Reward limits continue separately for each of the sixteen waves.
+
+Defenders bob or float and recoil when attacking; enemies stride or hover along the trail; shots travel toward targets. Motion pauses with questions and game pause, and respects the system reduced-motion preference.
