@@ -66,3 +66,8 @@ After multiplication wave 8, defenders evolve into armored dinosaurs or winged u
 Division questions use exact whole-number answers. The Division Detective explains inverse multiplication and splitting the dividend into divisible parts. Reward limits continue separately for each of the sixteen waves.
 
 Defenders bob or float and recoil when attacking; enemies stride or hover along the trail; shots travel toward targets. Motion pauses with questions and game pause, and respects the system reduced-motion preference.
+
+### Player records
+Nickname profiles store question history in this browser's localStorage (not synced between devices). Records survive reloads and new games. Switching players starts a fresh campaign. Each question records guesses, hints/shortcuts, operation, wave, date, and active seconds; hidden-tab time is excluded and there is no time penalty. Average time includes completed questions only; accuracy is correct guesses divided by all guesses. Closing a question records it as unfinished. The Records screen offers a full JSON download and shows the latest 50 questions. Storage failures display a download reminder.
+
+Run `node check-records.mjs` to check timing, profile isolation, persistence and statistics.
