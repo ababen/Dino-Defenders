@@ -1,11 +1,11 @@
 export const TYPES=[
- {name:'Laser turret',cost:40,damage:17,range:240,rate:.8,color:'#55d5ee',desc:'Fast shots at approaching rovers.'},
- {name:'Frost drone',cost:60,damage:10,range:250,rate:1,color:'#8adcf4',desc:'Slows rovers with a cooling blast.'},
- {name:'Plasma cannon',cost:90,damage:40,range:310,rate:1.4,color:'#ffb75a',desc:'Powerful shots with longer range.'}
+ {name:'Leaf launcher',cost:40,damage:17,range:240,rate:.8,color:'#bfea71',desc:'Quick leaf shots at approaching dinos.'},
+ {name:'Frost raptor',cost:60,damage:10,range:250,rate:1,color:'#8adcf4',desc:'Slows dinos with an icy blast.'},
+ {name:'Boulder rex',cost:90,damage:40,range:310,rate:1.4,color:'#ffc268',desc:'Big boulder shots with longer range.'}
 ];
 export const PADS=[[170,280],[460,220],[490,480],[810,370],[750,200]];
 // Coordinates follow the centers of the illustrated path, in a 1000 × 667 world.
-export const PATH=[[0,111],[250,111],[285,120],[315,148],[331,190],[331,230],[340,270],[370,300],[425,309],[600,309],[630,319],[654,350],[661,390],[661,435],[675,471],[710,495],[760,501],[1000,501]];
+export const PATH=[[0,120],[250,120],[285,129],[315,155],[331,190],[331,230],[345,260],[380,286],[425,296],[600,296],[630,306],[651,330],[660,368],[660,400],[682,442],[720,468],[760,472],[1000,472]];
 const segments=PATH.slice(1).map((p,i)=>Math.hypot(p[0]-PATH[i][0],p[1]-PATH[i][1]));
 export const LENGTH=segments.reduce((a,b)=>a+b,0);
 export function position(distance){for(let i=0;i<segments.length;i++){if(distance<=segments[i]){const t=distance/segments[i];return [PATH[i][0]+(PATH[i+1][0]-PATH[i][0])*t,PATH[i][1]+(PATH[i+1][1]-PATH[i][1])*t]}distance-=segments[i]}return PATH.at(-1)}
@@ -21,7 +21,7 @@ export function startWave(s){if(s.running||s.done||s.wave>=5)return false;s.wave
 export function tick(s,dt){
  if(!s.running||s.done)return null;
  s.timer-=dt;const count=4+s.wave*2;
- if(s.spawned<count&&s.timer<=0){const hp=28+s.wave*14;s.enemies.push({d:0,hp,max:hp,slow:0,x:0,y:111});s.spawned++;s.timer=1.65}
+ if(s.spawned<count&&s.timer<=0){const hp=28+s.wave*14;s.enemies.push({d:0,hp,max:hp,slow:0,x:0,y:120});s.spawned++;s.timer=1.65}
  for(const e of s.enemies){e.slow=Math.max(0,e.slow-dt);e.d+=dt*(48+s.wave*4)*(e.slow>0?.5:1);[e.x,e.y]=position(e.d)}
  s.shots=s.shots.filter(b=>(b.life-=dt)>0);
  s.towers.forEach((t,i)=>{if(!t)return;t.cooldown-=dt;if(t.cooldown>0)return;const cfg=TYPES[t.type];const target=s.enemies.filter(e=>e.hp>0&&Math.hypot(e.x-PADS[i][0],e.y-PADS[i][1])<cfg.range+(t.level-1)*25).sort((a,b)=>b.d-a.d)[0];if(!target)return;target.hp-=cfg.damage*(1+(t.level-1)*.55);if(t.type===1)target.slow=2.5;t.cooldown=cfg.rate/(1+(t.level-1)*.1);s.shots.push({from:PADS[i],to:[target.x,target.y],color:cfg.color,life:.17});});
