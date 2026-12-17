@@ -1,6 +1,8 @@
 # Dino Defenders
 
-A browser tower-defense game for children learning multiplication. Build a dinosaur squad, protect an egg nest, and earn gems by solving times-table questions.
+Dino Defenders is a browser-based tower defense game designed to help third graders build a strong foundation in math. Kids practice multiplication and division as they earn gems, build a squad of dinosaurs or unicorns, and protect a nest of eggs.
+
+The game pauses for each question so kids can work at their own pace. Visual hints show how to count equal groups, and division clues help kids use multiplication facts they already know. For example, knowing that 4 × 6 = 24 helps them solve 24 ÷ 4 = 6.
 
 ![Dino Defenders game](docs/preview.png)
 
